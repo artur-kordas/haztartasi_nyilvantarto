@@ -199,6 +199,20 @@ def _modositas_menu(tetelek, fajlnev):
     tetelek_mentese(fajlnev, tetelek)
     print("A tétel frissítve és automatikusan elmentve!")
 
+def _torles_menu(tetelek, fajlnev):
+    print("\n--- Tétel törlése ---")
+    tetel_id = _beker_egesz_id("Törlendő tétel ID-ja: ")
+    sikeres = tetel_torlese(tetelek, tetel_id)
+
+    if sikeres:
+        tetelek_mentese(fajlnev, tetelek)
+        print("A tétel törölve és a fájl automatikusan frissítve.")
+    else:
+        print("Nincs ilyen azonosítójú tétel.")
+
+
+
+
 
 # Itt indul a főprogram !!!
 
