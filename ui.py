@@ -177,6 +177,28 @@ def _tetelek_kiirasa(tetelek):
         )
 
 
+def _modositas_menu(tetelek, fajlnev):
+    print("\n--- Tétel módosítása ---")
+    tetel_id = _beker_egesz_id("Módosítandó tétel ID-ja: ")
+    meglevo = tetel_keresese_id_alapjan(tetelek, tetel_id)
+
+    if meglevo is None:
+        print("Nincs ilyen azonosítójú tétel.")
+        return
+
+    print("Nyomj Entert, ha az adott mezőt változatlanul hagyod.")
+    datum = _beker_datum(meglevo["datum"])
+    tipus = _beker_tipus(meglevo["tipus"])
+    kategoria = _beker_kategoria(tipus, meglevo["kategoria"])
+    osszeg = _beker_osszeg(meglevo["osszeg"])
+    megj = input(f"Megjegyzés [{meglevo['megjegyzes']}]: ").strip()
+    if megj == "":
+        megj = meglevo["megjegyzes"]
+
+    tetel_modositasa(tetelek, tetel_id, datum, tipus, kategoria, osszeg, megj)
+    tetelek_mentese(fajlnev, tetelek)
+    print("A tétel frissítve és automatikusan elmentve!")
+
 
 # Itt indul a főprogram !!!
 
