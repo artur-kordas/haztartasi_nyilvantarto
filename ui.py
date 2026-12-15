@@ -149,6 +149,32 @@ def _beker_osszeg(alapertelmezett=None):
         except ValueError:
             print("Érvénytelen számformátum! Pozitív egész számot adj meg!")
 
+def _beker_egesz_id(uzenet):
+    while True:
+        szoveg = input(uzenet).strip()
+        try:
+            return int(szoveg)
+        except ValueError:
+            print("Kérlek, érvényes egész számot adj meg!")
+
+
+
+def _tetelek_kiirasa(tetelek):
+    if not tetelek:
+        print("\nNincs megjeleníthető tétel.")
+        return
+
+    print("\n--- Tételek ---")
+    for tetel in tetelek:
+        if tetel["megjegyzes"] != "":
+            megj = f" | {tetel['megjegyzes']}"
+        else:
+            megj = ""
+
+        print(
+            f"#{tetel['id']} | {tetel['datum']} | {tetel['tipus']:7s} | "
+            f"{tetel['kategoria']} | {tetel['osszeg']} Ft{megj}"
+        )
 
 
 
