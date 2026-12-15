@@ -211,6 +211,28 @@ def _torles_menu(tetelek, fajlnev):
         print("Nincs ilyen azonosítójú tétel.")
 
 
+def _legnagyobb_tetel_menu(tetelek, tipus):
+    if tipus == "Bevétel":
+        print("\n--- Legnagyobb bevételű tétel ---")
+    else:
+        print("\n--- Legnagyobb kiadású tétel ---")
+
+    talalat = legnagyobb_tetel_tipus_alapjan(tetelek, tipus)
+
+    if talalat is None:
+        print(f"Nincs rögzített {tipus.lower()} típusú tétel.")
+        return
+
+    if talalat["megjegyzes"] != "":
+        megj = f" | {talalat['megjegyzes']}"
+    else:
+        megj = ""
+
+    print(
+        f"#{talalat['id']} | {talalat['datum']} | {talalat['tipus']} | "
+        f"{talalat['kategoria']} | {talalat['osszeg']} Ft{megj}"
+    )
+
 
 
 
