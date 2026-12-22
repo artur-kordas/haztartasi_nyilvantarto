@@ -40,3 +40,16 @@ def tetel_keresese_id_alapjan(tetelek, tetel_id):
         if tetel["id"] == tetel_id:
             return tetel
     return None
+
+def tetel_modositasa(tetelek, tetel_id, datum, tipus, kategoria, osszeg, megjegyzes):
+    """Módosítja a megadott ID-jú tételt."""
+    tetel = tetel_keresese_id_alapjan(tetelek, tetel_id)
+    if tetel is None:
+        return False
+
+    tetel["datum"] = datum
+    tetel["tipus"] = tipus
+    tetel["kategoria"] = kategoria
+    tetel["osszeg"] = osszeg
+    tetel["megjegyzes"] = megjegyzes
+    return True
