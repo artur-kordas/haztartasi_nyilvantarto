@@ -62,3 +62,14 @@ def tetel_torlese(tetelek, tetel_id):
             del tetelek[index]
             return True
     return False
+
+def legnagyobb_tetel_tipus_alapjan(tetelek, tipus):
+    """Megkeresi és visszaadja a megadott típusú ('Bevétel' vagy 'Kiadás') legnagyobb összegű tételt."""
+    legnagyobb = None
+
+    for tetel in tetelek:
+        if tetel["tipus"] == tipus:
+            if legnagyobb is None or tetel["osszeg"] > legnagyobb["osszeg"]:
+                legnagyobb = tetel
+
+    return legnagyobb
