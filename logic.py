@@ -53,3 +53,12 @@ def tetel_modositasa(tetelek, tetel_id, datum, tipus, kategoria, osszeg, megjegy
     tetel["osszeg"] = osszeg
     tetel["megjegyzes"] = megjegyzes
     return True
+
+def tetel_torlese(tetelek, tetel_id):
+    """Törli a megadott ID-jú tételt a listából. Sikeres törléskor True-t ad vissza."""
+    for index in range(len(tetelek)):
+        tetel = tetelek[index]
+        if tetel["id"] == tetel_id:
+            del tetelek[index]
+            return True
+    return False
