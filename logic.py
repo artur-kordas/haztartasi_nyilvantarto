@@ -33,3 +33,10 @@ def tetel_hozzaadasa(tetelek, datum, tipus, kategoria, osszeg, megjegyzes):
         "megjegyzes": megjegyzes,
     }
     tetelek.append(uj_tetel)
+
+def tetel_keresese_id_alapjan(tetelek, tetel_id):
+    """Megkeresi a megadott ID-jú tételt, vagy None-t ad vissza ha nem találja."""
+    for tetel in tetelek:
+        if tetel["id"] == tetel_id:
+            return tetel
+    return None
